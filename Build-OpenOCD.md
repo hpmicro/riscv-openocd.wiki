@@ -1,5 +1,28 @@
 # Cross-build OpenOCD
 
+## Build OpenOCD for Ubuntu (20.04)
+
+```shell
+#!/bin/bash
+
+
+# Prepare build environment
+# Install toolchains
+sudo apt-get install -y autoconf automake autotools-dev bc bison \
+     build-essential curl dejagnu expect flex gawk gperf libtool patchutils texinfo
+
+# Install dependent libraries
+sudo apt install libudev-dev libhidapi-dev libusb-1.0-0-dev
+
+
+# Compile
+./bootstrap
+./configure
+make -j16
+make install
+
+```
+
 ## Cross-build OpenOCD for Windows on Ubuntu (Tested with 20.04)
 
 ```shell
